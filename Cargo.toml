@@ -1,0 +1,17 @@
+[package]
+name = "tool-output-truncate"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Truncate tool output (file reads, command runs, search hits) before adding to LLM message history. Char-aware head/middle/tail strategies with a configurable elision marker. Zero deps."
+authors = ["Mukunda Rao Katta <mukunda.vjcs6@gmail.com>"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/MukundaKatta/tool-output-truncate"
+homepage = "https://github.com/MukundaKatta/tool-output-truncate"
+documentation = "https://docs.rs/tool-output-truncate"
+readme = "README.md"
+keywords = ["llm", "agents", "tool-use", "truncate", "context"]
+categories = ["text-processing", "command-line-utilities"]
+exclude = [".github/*", "target/*"]
+
+[dependencies]
