@@ -71,6 +71,18 @@ mod tests {
     }
 
     #[test]
+    fn marker_reports_exact_omitted_char_count() {
+        // 5 lines, no trailing newline. With max=2 -> head=1, tail=1, so
+        // the removed slice between "AAA\n" and "\nE" is "BBBB\nCC\nDDDDD"
+        // which is exactly 13 chars.
+        let s = "AAA\nBBBB\nCC\nDDDDD\nE";
+        let out = truncate_middle_lines(s, 2);
+        assert!(out.starts_with("AAA\n"));
+        assert!(out.ends_with("\nE"));
+        assert!(out.contains("3 lines / 13 chars truncated"));
+    }
+
+    #[test]
     fn odd_max_splits_one_more_to_tail() {
         let s = lines_of(20);
         let out = truncate_middle_lines(&s, 5); // head=2 tail=3

@@ -36,13 +36,14 @@
 //!
 //! ## What it does NOT do
 //!
-//! - No tokenization. Pass a char cap; if you need token caps use
-//!   `chars * 4` as a rough Anthropic/OpenAI proxy.
+//! - No tokenization. Pass a char cap; as a rough Anthropic/OpenAI proxy
+//!   treat ~4 chars per token (so `tokens ≈ chars / 4`).
 //! - No structured truncation (JSON, YAML, XML). For JSON specifically,
 //!   parse first and decide which fields to keep.
 //! - No summarization. This is byte/char arithmetic only.
 
 #![deny(missing_docs)]
+#![forbid(unsafe_code)]
 
 mod chars;
 mod lines;

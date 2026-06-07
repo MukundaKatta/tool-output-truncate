@@ -138,6 +138,24 @@ mod tests {
     }
 
     #[test]
+    fn tail_and_middle_are_utf8_safe_on_multibyte() {
+        // 8 crabs, each 4 bytes -> 32 bytes total but 8 chars.
+        let s = "\u{1f980}".repeat(8);
+
+        let tail = truncate_tail(&s, 3);
+        assert!(tail.ends_with("\u{1f980}\u{1f980}\u{1f980}"));
+        assert!(tail.contains("5 chars truncated"));
+        assert!(std::str::from_utf8(tail.as_bytes()).is_ok());
+
+        let middle = truncate_middle(&s, 4);
+        // head=2, tail=2 -> 4 omitted
+        assert!(middle.starts_with("\u{1f980}\u{1f980}"));
+        assert!(middle.ends_with("\u{1f980}\u{1f980}"));
+        assert!(middle.contains("4 chars truncated"));
+        assert!(std::str::from_utf8(middle.as_bytes()).is_ok());
+    }
+
+    #[test]
     fn middle_with_odd_budget() {
         // max=5 -> head=2, tail=3
         let out = truncate_middle("0123456789", 5);
